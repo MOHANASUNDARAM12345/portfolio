@@ -115,37 +115,39 @@ function Home() {
           JavaScript, React and MySQL. I enjoy learning new technologies
           and building innovative projects.
         </p>
-
         <div className="home-sci">
-
-          <a
-            href="https://leetcode.com/u/MOHANASUNDARAM-V/"
-            target="_blank"
-            rel="noreferrer"
-          >
+          {/* LeetCode */}
+          <a href="https://leetcode.com/u/MOHANASUNDARAM-V/" target="_blank" rel="noreferrer">
             <i className="bx bx-code-alt"></i>
           </a>
-
-          <a
-            href="https://github.com/MOHANASUNDARAM12345"
-            target="_blank"
-            rel="noreferrer"
-          >
+          {/* GitHub */}
+          <a href="https://github.com/MOHANASUNDARAM12345" target="_blank" rel="noreferrer">
             <i className="bx bxl-github"></i>
           </a>
-
-          <a
-            href="https://www.linkedin.com/in/mohanasundaram-v-237846356"
-            target="_blank"
-            rel="noreferrer"
-          >
+          {/* LinkedIn */}
+          <a href="https://www.linkedin.com/in/mohanasundaram-v-237846356" target="_blank" rel="noreferrer">
             <i className="bx bxl-linkedin"></i>
           </a>
-
+          {/* HackerRank */}
+          <a href="https://www.hackerrank.com/profile/sundaramm838" target="_blank" rel="noreferrer">
+            <i className="bx bx-terminal"></i>
+          </a>
+          {/* CodeChef */}
+          <a href="https://www.codechef.com/users/soon_willow_28" target="_blank" rel="noreferrer">
+            <i className="bx bx-code"></i>
+          </a>
+          {/* Udemy */}
+          <a href="https://www.udemy.com/user/mohanasundaram-v-11/" target="_blank" rel="noreferrer">
+            <i className="bx bx-book"></i>
+          </a>
+          {/* Coursera */}
+          <a href="https://www.coursera.org/" target="_blank" rel="noreferrer">
+            <i className="bx bx-certification"></i>
+          </a>
+          {/* Email */}
           <a href="mailto:sundaramm838@gmail.com">
             <i className="bx bx-envelope"></i>
           </a>
-
         </div>
 
         <button
