@@ -73,15 +73,87 @@ section{scroll-margin-top:84px}
 .form-status.error,.form-error{background:rgba(239,68,68,.12);color:#ef4444;border:1px solid rgba(239,68,68,.4);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-weight:600}
 /* ---------- Skills ---------- */
 .skills-section{background:linear-gradient(180deg,var(--bg2),var(--bg))}
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
-.skill-category{background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(12px);border-radius:20px;padding:26px;transition:.35s}
-.skill-category:hover{transform:translateY(-6px);border-color:var(--accent3);box-shadow:var(--shadow)}
-.skill-category h3{font-size:18px;margin-bottom:18px;color:var(--text);display:flex;align-items:center;gap:10px}
-.skill-category h3 i{color:var(--accent3);font-size:22px}
-.skill-chips{display:flex;flex-wrap:wrap;gap:10px}
-.skill-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:8px 15px;font-weight:600;font-size:14px;transition:.25s}
-.skill-chip i{font-size:19px}
-.skill-chip:hover{transform:translateY(-3px);border-color:var(--accent2)}
+/* ---- My Tech Universe ---- */
+.tu-top{display:grid;grid-template-columns:1fr 1.35fr;gap:24px;margin-bottom:24px}
+.tu-card{background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(14px);border-radius:26px;padding:28px;position:relative;overflow:hidden;transition:.4s}
+.tu-card:hover{border-color:var(--accent2);box-shadow:var(--shadow);transform:translateY(-5px)}
+.tu-card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 15% 0%,rgba(34,211,238,.12),transparent 60%);pointer-events:none}
+.tu-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;position:relative}
+.tu-num{font-size:30px;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.9}
+.tu-head h3{font-size:20px;font-weight:700;color:var(--text)}
+.tu-note{text-align:center;color:var(--muted);font-size:14px;margin-top:18px;position:relative}
+/* 01 Java centerpiece */
+.tu-java{text-align:center;display:flex;flex-direction:column;align-items:center}
+.tu-java-core{position:relative;width:190px;height:190px;display:flex;align-items:center;justify-content:center;margin:6px 0 14px}
+.tu-java-core::before{content:"";position:absolute;inset:18px;border-radius:50%;background:conic-gradient(from 120deg,rgba(37,99,235,.5),rgba(124,58,237,.5),rgba(6,182,212,.5),rgba(37,99,235,.5));filter:blur(26px);animation:tuSpin 9s linear infinite;opacity:.75}
+.tu-orbit{position:absolute;border:1.5px dashed rgba(34,211,238,.45);border-radius:50%;animation:tuSpin 14s linear infinite}
+.tu-orbit.o1{inset:6px}
+.tu-orbit.o2{inset:26px;border-color:rgba(139,92,246,.5);animation-direction:reverse;animation-duration:11s}
+.tu-orbit-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent3);box-shadow:0 0 12px var(--accent3)}
+.tu-orbit-dot.d1{top:2px;left:50%;margin-left:-5px}
+.tu-orbit-dot.d2{bottom:16px;right:22px;background:#8b5cf6;box-shadow:0 0 12px #8b5cf6}
+@keyframes tuSpin{to{transform:rotate(360deg)}}
+[data-theme="light"] .tu-orbit-dot.d1{background:#0891b2;box-shadow:0 0 12px #0891b2}
+.tu-java-logo{font-size:104px;position:relative;z-index:1;filter:drop-shadow(0 14px 26px rgba(124,58,237,.45));transition:transform .45s}
+.tu-java:hover .tu-java-logo{transform:scale(1.09) translateY(-4px)}
+.tu-java-name{font-size:26px;font-weight:800;letter-spacing:.34em;text-indent:.34em;color:var(--text)}
+.tu-java-sub{color:var(--muted);font-size:14px;margin-top:4px}
+/* 02 Frontend showcase */
+.tu-frontend-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;position:relative}
+.tu-tech-tile{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px 12px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;transition:.35s;cursor:default}
+.tu-tech-tile span{font-weight:700;font-size:15.5px;color:var(--text)}
+.tu-tech-icon{font-size:52px;transition:transform .4s}
+.tu-tech-tile:hover{transform:translateY(-6px) scale(1.02);border-color:var(--accent3);box-shadow:0 14px 30px rgba(34,211,238,.18)}
+.tu-tech-tile:hover .tu-tech-icon{transform:scale(1.18) rotate(-4deg)}
+/* 03 Backend flow */
+.tu-backend{margin-bottom:24px}
+.tu-flow{display:flex;align-items:center;justify-content:center;gap:0;padding:8px 0 4px;position:relative}
+.tu-node{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;flex:none}
+.tu-node strong{color:var(--text);font-size:16.5px}
+.tu-node small{color:var(--muted);font-size:12.5px;font-weight:600}
+.tu-node-icon{width:88px;height:88px;border-radius:26px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:46px;transition:.35s;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.tu-node:hover .tu-node-icon{transform:translateY(-6px) scale(1.05);border-color:var(--accent3)}
+.tu-rest-icon{color:var(--accent3);background:linear-gradient(145deg,rgba(34,211,238,.16),rgba(124,58,237,.16))}
+.tu-link{flex:1;min-width:44px;max-width:170px;height:3px;margin:0 14px 34px;position:relative;border-radius:3px;background-size:200% 100%;background-image:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3),var(--accent));background-position:0 0;animation:tuDash 2.4s linear infinite}
+.tu-link::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:10px solid var(--accent3);border-top:6px solid transparent;border-bottom:6px solid transparent}
+@keyframes tuDash{to{background-position:-200% 0}}
+.tu-pulse{position:absolute;top:50%;left:0;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--accent3);animation:tuTravel 2.4s ease-in-out infinite}
+@keyframes tuTravel{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 11px);opacity:0}}
+/* 04 Git workflow */
+.tu-workflow{display:flex;align-items:center;gap:10px;position:relative}
+.tu-wf-node{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;flex:none;min-width:118px}
+.tu-wf-node strong{color:var(--text);font-size:17px}
+.tu-wf-node small{color:var(--muted);font-size:12.5px;font-weight:600}
+.tu-wf-logo{width:84px;height:84px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;box-shadow:0 12px 28px rgba(0,0,0,.3);border:1px solid var(--border);transition:.4s}
+.tu-wf-node:hover .tu-wf-logo{transform:scale(1.1) rotate(-5deg)}
+.tu-wf-lines{flex:1;height:150px;min-width:0}
+.tu-line{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 7;animation:tuSvgDash 1.6s linear infinite}
+.tu-line-main{stroke:#22d3ee}
+.tu-line-branch{stroke:#8b5cf6}
+@keyframes tuSvgDash{to{stroke-dashoffset:-32}}
+.tu-commit{fill:var(--surface-solid);stroke:#22d3ee;stroke-width:3}
+.tu-commit.c4,.tu-commit.c5{stroke:#8b5cf6}
+.tu-travel{fill:#fff;filter:drop-shadow(0 0 6px #22d3ee)}
+.tu-wf-steps{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-weight:600;font-size:14.5px}
+.tu-wf-steps span{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:8px 16px;color:var(--text)}
+.tu-wf-steps span i{color:var(--accent3);font-size:18px}
+.tu-wf-arrow{color:var(--accent2);font-size:20px}
+@media(max-width:900px){.tu-top{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .tu-flow{flex-direction:column;gap:0}
+  .tu-link{width:3px;height:52px;min-width:0;margin:10px 0;flex:none;background-image:linear-gradient(180deg,var(--accent),var(--accent2),var(--accent3),var(--accent));animation:tuDashV 2.4s linear infinite}
+  .tu-link::after{right:auto;left:50%;top:auto;bottom:-1px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid var(--accent3);border-bottom:none}
+  @keyframes tuDashV{to{background-position:0 -200%}}
+  .tu-pulse{left:50%;top:0;margin:0 0 0 -5.5px;animation:tuTravelV 2.4s ease-in-out infinite}
+  @keyframes tuTravelV{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 11px);opacity:0}}
+  .tu-workflow{flex-direction:column}
+  .tu-wf-lines{width:100%;height:110px}
+  .tu-wf-node{min-width:0}
+  .tu-java-core{width:165px;height:165px}
+  .tu-java-logo{font-size:88px}
+  .tu-card{padding:24px 18px}
+}
+@media(prefers-reduced-motion:reduce){.tu-orbit,.tu-java-core::before,.tu-link,.tu-pulse,.tu-line,.tu-travel{animation:none!important}}
 /* legacy about chips (kept for compatibility) */
 .skills-container{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;justify-content:center}
 .skill{display:flex;align-items:center;gap:9px;padding:11px 20px;background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--text);font-weight:600;transition:.3s}
