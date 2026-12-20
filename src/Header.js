@@ -21,7 +21,10 @@ function Header({ theme, onToggleTheme }) {
   }, []);
   return (
     <header className="header">
-      <a href="#home" className="logo" aria-label="Mohanasundaram V — home">Mohanasundaram&nbsp;V</a>
+      <a href="#home" className="logo" aria-label="Mohanasundaram V — home">
+        <span className="logo-mark" aria-hidden="true">MV</span>
+        <span className="logo-text">MOHANASUNDARAM&nbsp;V</span>
+      </a>
       <button className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
         onClick={() => setOpen(!open)}><i className={`bx ${open ? "bx-x" : "bx-menu"}`}></i></button>
       <nav className={`navbar ${open ? "open" : ""}`} aria-label="Primary">
