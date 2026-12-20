@@ -1,10 +1,1 @@
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 5px;
-  background: linear-gradient(90deg, #2563eb, #38bdf8);
-  z-index: 99999;
-  transition: width 0.15s ease;
-  box-shadow: 0 0 10px rgba(37, 99, 235, 0.6);
-}
+﻿.scroll-progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#2563eb,#7c3aed,#06b6d4);z-index:10001;transition:width .12s ease;box-shadow:0 0 12px rgba(59,130,246,.7)}
