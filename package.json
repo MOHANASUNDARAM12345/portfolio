@@ -1,3 +1,4 @@
+
 {
   "name": "portfolio",
   "version": "0.1.0",
@@ -42,6 +43,5 @@
   },
   "devDependencies": {
     "gh-pages": "^6.3.0"
-  },
-  "homepage": "https://MOHANASUNDARAM12345.github.io/portfolio"
+  }
 }
