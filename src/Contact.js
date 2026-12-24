@@ -1,27 +1,17 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import "./code.css";
-import { playClick, playSuccess } from "./Sound";
+import { PROFILE } from "./data";
+import { Reveal, SectionHead } from "./fx";
 
-function Contact() {
+// Existing EmailJS configuration — unchanged.
+const SERVICE_ID = "service_oq3cr79";
+const TEMPLATE_ID = "template_y9btmme";
+const PUBLIC_KEY = "RFxyf0h4TjcO44U4f";
+
+export default function Contact() {
   const form = useRef();
-  const [currentLocation, setCurrentLocation] = useState("Fetching location...");
-  const [status, setStatus] = useState(null); // {type:'success'|'error', msg}
+  const [status, setStatus] = useState(null);
   const [sending, setSending] = useState(false);
-
-  useEffect(() => {
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const lat = position.coords.latitude, lon = position.coords.longitude;
-        try {
-          const response = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
-          const data = await response.json();
-          setCurrentLocation(`${data.address.city || data.address.town}, ${data.address.state}, India`);
-        } catch (e) { setCurrentLocation("Unable to get location"); }
-      },
-      () => setCurrentLocation("Location permission denied")
-    );
-  }, []);
 
   const sendEmail = async (e) => {
     e.preventDefault();
@@ -29,60 +19,82 @@ function Contact() {
     const email = (fd.get("from_email") || "").trim();
     if (!fd.get("from_name")?.toString().trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
         !fd.get("subject")?.toString().trim() || !fd.get("message")?.toString().trim()) {
-      setStatus({ type: "error", msg: "Please fill all fields with a valid email address." });
+      setStatus({ type: "error", msg: "Please fill in all fields with a valid email address." });
       return;
     }
     setSending(true); setStatus(null);
     try {
-      // Existing EmailJS configuration — unchanged.
-      await emailjs.sendForm("service_oq3cr79", "template_y9btmme", form.current, "RFxyf0h4TjcO44U4f");
-      playSuccess();
-      setStatus({ type: "success", msg: "Message sent successfully! Thank you for reaching out." });
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY);
+      setStatus({ type: "success", msg: "Message sent successfully! Thank you for reaching out — I’ll reply soon." });
       e.target.reset();
     } catch (error) {
-      console.log(error);
-      setStatus({ type: "error", msg: "Failed to send message. Please try again or email me directly." });
+      console.error(error);
+      setStatus({ type: "error", msg: `Sending failed right now. Please email me directly at ${PROFILE.email}.` });
     } finally { setSending(false); }
   };
 
   const info = [
-    ["bx bx-user", "Name", "Mohanasundaram V", null],
-    ["bx bx-envelope", "Email", "sundaramm838@gmail.com", "mailto:sundaramm838@gmail.com"],
-    ["bx bx-phone", "Phone", "+91 8778704084", "tel:+918778704084"],
-    ["bx bx-map", "Current Location", currentLocation, null],
+    ["bx bx-envelope", "Email", PROFILE.email, `mailto:${PROFILE.email}`],
+    ["bx bxl-linkedin", "LinkedIn", "linkedin.com/in/mohanasundaram-v-237846356", PROFILE.socials.linkedin],
+    ["bx bxl-github", "GitHub", "github.com/MOHANASUNDARAM12345", PROFILE.socials.github],
+    ["bx bx-phone", "Phone", PROFILE.phone, `tel:+91${PROFILE.phone.replace(/\D/g, "").slice(-10)}`],
+    ["bx bx-map", "Location", PROFILE.location, null],
     ["bx bx-briefcase", "Status", "Available for Internship", null],
   ];
+
   return (
-    <section id="contact" className="contact" data-aos="fade-up">
-      <div className="contact-content">
-        <h2>Contact Me</h2>
-        <p className="contact-subtitle">Let's connect! Feel free to reach out for internships, projects or collaboration.</p>
-        <div className="contact-container">
-          <div className="contact-info">
-            {info.map(([cls, h, p, href]) => (
-              <div className="info-box" key={h}>
-                <i className={cls}></i>
-                <div><h3>{h}</h3>{href ? <a href={href}>{p}</a> : <p>{p}</p>}</div>
-              </div>
-            ))}
+    <section id="contact" className="contact">
+      <div className="wrap">
+        <SectionHead label="07 · Contact" title="Let’s build" accent="something together"
+          sub="Feel free to reach out for internships, projects or collaboration — I usually reply quickly." />
+        <div className="contact-grid">
+          <div className="info-list">
+            {info.map(([cls, h, p, href], i) => {
+              const inner = (<><i className={cls} /><span><h3>{h}</h3><p>{p}</p></span></>);
+              return (
+                <Reveal key={h} delay={i % 3 === 1 ? "reveal-d1" : i % 3 === 2 ? "reveal-d2" : ""}>
+                  {href
+                    ? <a className="info-box" href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{inner}</a>
+                    : <div className="info-box">{inner}</div>}
+                </Reveal>
+              );
+            })}
           </div>
-          <form ref={form} onSubmit={sendEmail} noValidate>
-            {status && <div className={`form-status ${status.type}`} role={status.type === "error" ? "alert" : "status"}>{status.msg}</div>}
-            <label htmlFor="cf-name">Your Name</label>
-            <input id="cf-name" type="text" name="from_name" placeholder="Enter Your Name" required autoComplete="name" />
-            <label htmlFor="cf-email">Your Email</label>
-            <input id="cf-email" type="email" name="from_email" placeholder="Enter Your Email" required autoComplete="email" />
-            <label htmlFor="cf-subject">Subject</label>
-            <input id="cf-subject" type="text" name="subject" placeholder="Enter Subject" required />
-            <label htmlFor="cf-message">Message</label>
-            <textarea id="cf-message" name="message" rows="6" placeholder="Enter Your Message" required></textarea>
-            <button type="submit" className="btn" disabled={sending} onClick={() => playClick()}>
-              <i className="bx bx-send"></i> {sending ? "Sending…" : "Send Message"}
-            </button>
-          </form>
+          <Reveal delay="reveal-d1">
+            <form ref={form} onSubmit={sendEmail} noValidate className="contact-form">
+              {status && (
+                <div className={`form-status ${status.type}`} role={status.type === "error" ? "alert" : "status"}>
+                  {status.msg}
+                </div>
+              )}
+              <div className="form-row">
+                <span>
+                  <label htmlFor="cf-name">Your Name</label>
+                  <input id="cf-name" type="text" name="from_name" placeholder="Enter your name" required autoComplete="name" style={{ width: "100%", marginTop: 8 }} />
+                </span>
+                <span>
+                  <label htmlFor="cf-email">Your Email</label>
+                  <input id="cf-email" type="email" name="from_email" placeholder="Enter your email" required autoComplete="email" style={{ width: "100%", marginTop: 8 }} />
+                </span>
+              </div>
+              <span>
+                <label htmlFor="cf-subject">Subject</label>
+                <input id="cf-subject" type="text" name="subject" placeholder="Enter subject" required style={{ width: "100%", marginTop: 8 }} />
+              </span>
+              <span>
+                <label htmlFor="cf-message">Message</label>
+                <textarea id="cf-message" name="message" rows="6" placeholder="Enter your message…" required style={{ width: "100%", marginTop: 8 }} />
+              </span>
+              <button type="submit" className="btn btn-primary" disabled={sending} style={{ alignSelf: "flex-start" }}>
+                <i className="bx bx-send" /> {sending ? "Sending…" : "Send Message"}
+              </button>
+              <p style={{ margin: 0, color: "var(--muted)", fontSize: ".85rem" }}>
+                Prefer email? Write to <a href={`mailto:${PROFILE.email}`} style={{ color: "var(--cyan)" }}>{PROFILE.email}</a>
+              </p>
+            </form>
+          </Reveal>
         </div>
       </div>
     </section>
   );
 }
-export default Contact;

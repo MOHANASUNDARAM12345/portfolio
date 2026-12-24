@@ -1,34 +1,31 @@
 import React, { useEffect, useRef, useState } from "react";
-import "./code.css";
 import profile from "./images/myphoto.jpg";
-import Weather from "./Weather";
-import TypingAnimation from "./TypingAnimation";
-import { ResumeDownloadModal } from "./resumeDownload";
-import { playClick } from "./Sound";
+import { PROFILE } from "./data";
+import Particles from "./Particles";
+import { Typing } from "./fx";
 
 const SOCIALS = [
-  ["https://leetcode.com/u/MOHANASUNDARAM-V/", "bx bx-code-alt", "LeetCode"],
-  ["https://github.com/MOHANASUNDARAM12345", "bx bxl-github", "GitHub"],
-  ["https://www.linkedin.com/in/mohanasundaram-v-237846356", "bx bxl-linkedin", "LinkedIn"],
-  ["https://www.hackerrank.com/profile/sundaramm838", "bx bx-terminal", "HackerRank"],
-  ["https://www.codechef.com/users/soon_willow_28", "bx bx-code", "CodeChef"],
-  ["https://www.udemy.com/user/mohanasundaram-v-11/", "bx bx-book", "Udemy"],
-  ["https://www.coursera.org/", "bx bx-certification", "Coursera"],
-  ["mailto:sundaramm838@gmail.com", "bx bx-envelope", "Email"],
+  [PROFILE.socials.github, "bx bxl-github", "GitHub"],
+  [PROFILE.socials.linkedin, "bx bxl-linkedin", "LinkedIn"],
+  [PROFILE.socials.leetcode, "bx bx-code-alt", "LeetCode"],
+  [PROFILE.socials.hackerrank, "bx bx-terminal", "HackerRank"],
+  [PROFILE.socials.codechef, "bx bx-code", "CodeChef"],
+  [`mailto:${PROFILE.email}`, "bx bx-envelope", "Email"],
 ];
 
-// Animated counters using only verified facts from this portfolio.
 const STATS = [
-  { value: 7.61, decimals: 2, suffix: "", label: "B.Tech CGPA" },
-  { value: 4, decimals: 0, suffix: "", label: "Projects Built" },
-  { value: 9, decimals: 0, suffix: "", label: "Technical Certifications" },
-  { value: 7, decimals: 0, suffix: "", label: "School Achievements" },
+  { value: 7.69, decimals: 2, label: "B.Tech CGPA" },
+  { value: 6, decimals: 0, label: "Projects Built" },
+  { value: 9, decimals: 0, label: "Technical Certifications" },
+  { value: 4, decimals: 0, label: "Highlight Achievements" },
 ];
-function Counter({ value, decimals, suffix }) {
+
+function Counter({ value, decimals }) {
   const [display, setDisplay] = useState(0);
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current; if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setDisplay(value); return; }
     let raf;
     const obs = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return; obs.disconnect();
@@ -43,33 +40,43 @@ function Counter({ value, decimals, suffix }) {
     obs.observe(el);
     return () => { obs.disconnect(); cancelAnimationFrame(raf); };
   }, [value]);
-  return <strong ref={ref}>{display.toFixed(decimals)}{suffix}</strong>;
+  return <strong ref={ref}>{display.toFixed(decimals)}</strong>;
 }
 
-function Home() {
-  const [showPopup, setShowPopup] = useState(false);
+export default function Home() {
   return (
-    <section id="home" className="home" data-aos="fade-up">
-      <div className="home-content">
-        <span className="home-badge"><span className="dot"></span> Available for Internship Opportunities</span>
-        <h1>Hi, I'm <span>MOHANASUNDARAM V</span></h1>
-        <h3>Software Developer | Full Stack Developer</h3>
-        <h3 aria-label="Roles">I'm a <TypingAnimation /></h3>
-        <p>I am an Information Technology student with a passion for Web Development.
-           I have knowledge in Java, Python, HTML, CSS, JavaScript, React and MySQL.
-           I enjoy learning new technologies and building innovative projects.</p>
-        <div className="home-cta">
-          <button className="cv-btn" onClick={() => { playClick(); setShowPopup(true); }}>
-            <i className="bx bx-download"></i><span>Download Resume</span>
-          </button>
-          <a className="cv-btn secondary" href="#projects" onClick={() => playClick()}>
-            <i className="bx bx-folder-open"></i><span>View Projects</span>
-          </a>
-        </div>
-        <div className="home-sci">
-          {SOCIALS.map(([href, cls, label]) => (
-            <a key={label} href={href} target={href.startsWith("mailto") ? undefined : "_blank"} rel="noreferrer" aria-label={label} title={label}><i className={cls}></i></a>
-          ))}
+    <section id="home" className="hero">
+      <Particles />
+      <div className="wrap">
+        <div className="hero-grid">
+          <div>
+            <span className="avail"><span className="dot" aria-hidden="true" /> Available for Internship Opportunities</span>
+            <h1>Hi, I’m <span className="grad-text">Mohanasundaram&nbsp;V</span></h1>
+            <div className="hero-role">Software Developer | Full Stack Developer</div>
+            <div className="hero-role" aria-label="Roles">I’m a <span className="typed"><Typing words={PROFILE.roles} /></span></div>
+            <p className="intro">{PROFILE.intro}</p>
+            <div className="hero-cta">
+              <a className="btn btn-primary" href="#projects"><i className="bx bx-folder-open" /> View Projects</a>
+              <a className="btn btn-ghost" href="#contact"><i className="bx bx-send" /> Contact Me</a>
+              <a className="btn btn-ghost" href={`${process.env.PUBLIC_URL}/Mohanasundaram_CV.pdf`} download="Mohanasundaram_CV.pdf">
+                <i className="bx bx-download" /> Resume
+              </a>
+            </div>
+            <div className="hero-sci">
+              {SOCIALS.map(([href, cls, label]) => (
+                <a key={label} href={href} target={href.startsWith("mailto") ? undefined : "_blank"}
+                  rel="noreferrer" aria-label={label} title={label}><i className={cls} /></a>
+              ))}
+            </div>
+          </div>
+          <div className="hero-photo">
+            <span className="chip chip-java"><i className="devicon-java-plain colored" /> Java</span>
+            <span className="chip chip-react"><i className="devicon-react-original colored" /> React.js</span>
+            <span className="chip chip-cgpa"><i className="bx bx-graduation-cap" /> CGPA {PROFILE.cgpa}</span>
+            <div className="frame">
+              <img src={profile} alt="Mohanasundaram V" fetchpriority="high" width="360" height="450" />
+            </div>
+          </div>
         </div>
         <div className="hero-stats">
           {STATS.map((s) => (
@@ -77,12 +84,7 @@ function Home() {
           ))}
         </div>
       </div>
-      <div className="home-image">
-        <img src={profile} alt="Mohanasundaram V" fetchpriority="high" />
-      </div>
-      <Weather />
-      <ResumeDownloadModal open={showPopup} onClose={() => setShowPopup(false)} />
+      <a className="scroll-hint" href="#about" aria-label="Scroll to About section"><i className="bx bx-chevrons-down" /></a>
     </section>
   );
 }
-export default Home;

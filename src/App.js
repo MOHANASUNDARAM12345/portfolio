@@ -4,83 +4,58 @@ import Home from "./Home";
 import About from "./About";
 import Skills from "./Skills";
 import Education from "./Education";
-import Achievements from "./Achievements";
-import CollegeAchievements from "./CollegeAchievements";
-import AssessmentCertificates from "./AssessmentCertificates";
-import Services from "./Services";
 import Projects from "./Projects";
+import Achievements from "./Achievements";
 import Resume from "./Resume";
 import Contact from "./Contact";
 import Footer from "./Footer";
-import ScrollTop from "./ScrollTop";
-import ScrollProgress from "./ScrollProgress";
-import FloatingSocial from "./FloatingSocial";
-import CursorGlow from "./CursorGlow";
-import Loader from "./Loader";
-import LiveClock from "./LiveClock";
-import { playHover } from "./Sound";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import { Cursor, Loader, ScrollProgress, ScrollTop } from "./fx";
+import "./design.css";
+
+const MARQUEE = ["Java", "Python", "React.js", "Spring Boot", "MySQL", "PostgreSQL", "JavaScript", "REST APIs", "Git", "GitHub"];
 
 function getInitialTheme() {
   try { return localStorage.getItem("theme") || document.documentElement.dataset.theme || "dark"; }
   catch (e) { return "dark"; }
 }
 
-function App() {
+export default function App() {
   const [loading, setLoading] = useState(true);
   const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem("theme", theme); } catch (e) {}
+    try { localStorage.setItem("theme", theme); } catch (e) { /* private mode */ }
   }, [theme]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Init AOS only after content renders (previously ran behind the loader).
-  useEffect(() => {
-    if (loading) return;
-    AOS.init({ duration: 900, once: true, offset: 90, easing: "ease-in-out" });
-    AOS.refresh();
-  }, [loading]);
-
-  useEffect(() => {
-    let lastPlay = 0;
-    const handleHover = (e) => {
-      const now = Date.now();
-      if (now - lastPlay < 200) return;
-      const t = e.target;
-      if (t.closest("button") || t.closest("a") || t.closest(".project-card") || t.closest(".service-box")) {
-        lastPlay = now; playHover();
-      }
-    };
-    document.addEventListener("mouseover", handleHover);
-    return () => document.removeEventListener("mouseover", handleHover);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = setTimeout(() => setLoading(false), reduced ? 150 : 1100);
+    return () => clearTimeout(t);
   }, []);
 
   if (loading) return <Loader />;
 
   return (
     <>
-      <CursorGlow />
+      <div className="ambient" aria-hidden="true" />
+      <Cursor />
       <ScrollProgress />
-      <FloatingSocial />
-      <LiveClock />
       <Header theme={theme} onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")} />
       <main>
         <Home />
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map((n) => (
+              <span key={n}>{MARQUEE.map((t) => <React.Fragment key={t}>{t}<i className="bx bx-diamond" /></React.Fragment>)}</span>
+            ))}
+          </div>
+        </div>
         <About />
         <Skills />
-        <Education />
         <Projects />
-        <AssessmentCertificates />
+        <Education />
         <Achievements />
-        <CollegeAchievements />
-        <Services />
         <Resume />
         <Contact />
       </main>
@@ -89,4 +64,3 @@ function App() {
     </>
   );
 }
-export default App;

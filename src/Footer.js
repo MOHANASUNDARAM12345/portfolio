@@ -1,22 +1,25 @@
-import "./Footer.css";
-function Footer() {
+import React from "react";
+import { PROFILE } from "./data";
+
+export default function Footer() {
   return (
     <footer className="footer">
-      <h3>Mohanasundaram V</h3>
-      <p>Thank you for visiting my portfolio.</p>
-      <div className="footer-links">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
-        <a href="#education">Education</a><a href="#projects">Projects</a>
-        <a href="#certificates">Certifications</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+      <div className="wrap">
+        <h3>Mohanasundaram <span className="grad-text">V</span></h3>
+        <p>Software Developer | Full Stack Developer — building useful software, one project at a time.</p>
+        <nav className="footer-links" aria-label="Footer">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+          <a href="#education">Education</a><a href="#projects">Projects</a>
+          <a href="#achievements">Achievements</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+        </nav>
+        <div className="footer-social">
+          <a href={PROFILE.socials.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={PROFILE.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={PROFILE.socials.leetcode} target="_blank" rel="noreferrer">LeetCode</a>
+          <a href={`mailto:${PROFILE.email}`}>Email</a>
+        </div>
+        <p className="copyright">© {new Date().getFullYear()} Mohanasundaram V · All Rights Reserved</p>
       </div>
-      <div className="footer-social">
-        <a href="https://github.com/MOHANASUNDARAM12345" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/mohanasundaram-v-237846356" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://leetcode.com/u/MOHANASUNDARAM-V/" target="_blank" rel="noreferrer">LeetCode</a>
-      </div>
-      <hr />
-      <p className="copyright">© {new Date().getFullYear()} Mohanasundaram V | All Rights Reserved</p>
     </footer>
   );
 }
-export default Footer;
