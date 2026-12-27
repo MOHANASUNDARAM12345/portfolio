@@ -27,7 +27,7 @@ export default function About() {
           </Reveal>
           <div className="about-copy">
             <Reveal>
-              <p className="lead">Hello — I’m <em>Mohanasundaram V</em>, an Information Technology student who learns by building.</p>
+              <p className="lead">Hello — I’m <em>MOHANASUNDARAM V</em>, an Information Technology student who learns by building.</p>
               <p>I enjoy building responsive, user-friendly web applications and continuously improving my programming skills through projects and hands-on learning — from Java systems and Spring Boot backends to React interfaces and database-driven applications.</p>
               <p>My learning journey so far includes a hotel booking &amp; property management capstone, a Smart India Hackathon entry, technical certifications from IIT Bombay and AICTE, and a second-place finish at REACH’26. Every project teaches me something new about building useful software.</p>
             </Reveal>

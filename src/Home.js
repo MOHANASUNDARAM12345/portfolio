@@ -46,23 +46,41 @@ export default function Home() {
   return (
     <section id="home" className="hero">
       <div className="wrap">
-        <div className="hero-grid">
+        <div className="hero-meta">
+          <span>Portfolio — Vol. 2026</span>
+          <span>Trichy, Tamil Nadu <b>11.02°N / 78.68°E</b></span>
+          <span>B.Tech IT · 2024—2028</span>
+        </div>
+
+        <span className="avail"><span className="dot" aria-hidden="true" /> Available for Internships</span>
+
+        <h1 className="hero-name" aria-label="MOHANASUNDARAM V">
+          <span className="line" aria-hidden="true"><span>MOHANA<span style={{ color: "var(--accent)" }}>—</span></span></span>
+          <span className="line" aria-hidden="true">
+            <span>
+              <img className="pill" src={profile} alt="" fetchpriority="high" width="360" height="200" />
+              <span className="outline">SUNDARAM</span><span className="vmark">V</span>
+            </span>
+          </span>
+        </h1>
+
+        <div className="hero-sub">
           <div>
-            <span className="avail"><span className="dot" aria-hidden="true" /> Available for Internships</span>
-            <p className="hero-eyebrow">Portfolio · Trichy, Tamil Nadu · 2026</p>
-            <h1>
-              <span className="line"><span>Mohana-</span></span>
-              <span className="line"><span><span className="it">sundaram</span> V</span></span>
-            </h1>
-            <div className="hero-role">Software Developer — I build as a <span className="typed"><Typing words={PROFILE.roles} /></span></div>
-            <p className="intro">{PROFILE.intro}</p>
+            <div className="hero-role">
+              <span className="role-k">Role —</span><br />
+              Software Developer<br />
+              I build as a <span className="typed"><Typing words={PROFILE.roles} /></span>
+            </div>
             <div className="hero-cta">
-              <a className="btn btn-primary" href="#projects"><i className="bx bx-folder-open" /> View Projects</a>
-              <a className="btn btn-ghost" href="#contact"><i className="bx bx-send" /> Contact Me</a>
+              <a className="btn btn-primary" href="#projects">View Projects <i className="bx bx-arrow-down-right" /></a>
               <a className="btn btn-ghost" href={`${process.env.PUBLIC_URL}/Mohanasundaram_CV.pdf`} download="Mohanasundaram_CV.pdf">
-                <i className="bx bx-download" /> Resume
+                Resume <i className="bx bx-download" />
               </a>
             </div>
+          </div>
+
+          <div>
+            <p className="intro">{PROFILE.intro}</p>
             <div className="hero-sci">
               {SOCIALS.map(([href, cls, label]) => (
                 <a key={label} href={href} target={href.startsWith("mailto") ? undefined : "_blank"}
@@ -70,18 +88,18 @@ export default function Home() {
               ))}
             </div>
           </div>
+
           <div className="hero-photo">
-            <span className="block-o" aria-hidden="true" />
-            <span className="block-v" aria-hidden="true" />
             <div className="frame">
-              <img src={profile} alt="Mohanasundaram V" fetchpriority="high" width="360" height="450" />
+              <img src={profile} alt="MOHANASUNDARAM V" width="360" height="340" />
             </div>
             <div className="hero-caption">
               <span>B.Tech · Information Technology</span>
-              <strong>J.J. College of Engineering &amp; Technology, 2024–2028</strong>
+              <strong>J.J. College of Engg. &amp; Technology</strong>
             </div>
           </div>
         </div>
+
         <div className="hero-stats">
           {STATS.map((s) => (
             <div className="stat" key={s.label}><Counter {...s} /><span>{s.label}</span></div>

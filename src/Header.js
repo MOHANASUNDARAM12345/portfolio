@@ -20,9 +20,9 @@ export default function Header({ theme, onToggleTheme }) {
   return (
     <header className="header">
       <div className="header-in">
-        <a href="#home" className="logo" aria-label="Mohanasundaram V — home">
-          <span className="logo-mark" aria-hidden="true">Mv</span>
-          <span className="logo-text">Mohanasundaram&nbsp;V</span>
+        <a href="#home" className="logo" aria-label="MOHANASUNDARAM V — home">
+          <span className="logo-mark" aria-hidden="true">MV</span>
+          <span className="logo-text">MOHANASUNDARAM&nbsp;V</span>
         </a>
         <button className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
           onClick={() => setOpen(!open)}><i className={`bx ${open ? "bx-x" : "bx-menu"}`} /></button>

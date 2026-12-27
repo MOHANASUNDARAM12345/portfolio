@@ -1,33 +1,35 @@
-/* Editorial design tokens — charcoal / ivory / muted orange / olive */
+/* ── MOHANASUNDARAM V — Swiss editorial system ───────────────────
+   Bone paper / ink black / signal vermilion. Sharp corners, hairline
+   rules, numbered sections. No soft cards, no gradients.           */
 :root{
-  --bg:#F4F0E8; --bg2:#EAE3D3; --paper:#FFFFFF; --card:#FBF8F0;
-  --ink:#171717; --text:#171717; --muted:#5D574D; --faint:#A6A29B;
-  --line:rgba(23,23,23,.18); --line-strong:rgba(23,23,23,.42);
-  --accent:#E87945; --accent-deep:#C75B27; --olive:#849477; --olive-deep:#5C6E4E;
-  --char:#171717; --char-text:#F4F0E8;
-  --header-bg:rgba(244,240,232,.9);
-  --shadow:0 28px 60px rgba(23,23,23,.16);
-  --radius:14px; --max:1240px;
-  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --bg:#F3F0E8; --bg2:#E9E4D6; --paper:#FFFFFF; --card:#ECE7DA;
+  --ink:#121210; --text:#121210; --char:#121210; --char-text:#F3F0E8;
+  --muted:#5C594F; --faint:#9A9587;
+  --line:rgba(18,18,16,.16); --line-strong:rgba(18,18,16,.85);
+  --accent:#FF4D00; --accent-deep:#E03E00; --olive:#121210; --olive-deep:#121210;
+  --header-bg:rgba(243,240,232,.92);
+  --shadow:8px 8px 0 #121210;
+  --radius:0px; --max:1360px;
+  --font-display:'Archivo',system-ui,sans-serif;
+  --font-serif:'Instrument Serif',Georgia,serif;
   --font-body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,monospace;
 }
 [data-theme="dark"]{
-  --bg:#171717; --bg2:#1E1E1C; --paper:#222220; --card:#1F1F1D;
-  --text:#F4F0E8; --muted:#BDB6A7; --faint:#8A8578;
-  --line:rgba(244,240,232,.2); --line-strong:rgba(244,240,232,.45);
-  --olive:#A3B596; --olive-deep:#A3B596;
-  --header-bg:rgba(23,23,23,.92);
-  --shadow:0 28px 60px rgba(0,0,0,.5);
+  --bg:#121210; --bg2:#1A1A17; --paper:#1E1E1A; --card:#1B1B18;
+  --text:#F3F0E8; --muted:#B4AF9F; --faint:#7E796B;
+  --line:rgba(243,240,232,.18); --line-strong:rgba(243,240,232,.9);
+  --header-bg:rgba(18,18,16,.94);
+  --shadow:8px 8px 0 #FF4D00;
 }
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.65;transition:background .35s,color .35s}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6;transition:background .35s,color .35s}
 *{box-sizing:border-box}
-::selection{background:var(--accent);color:#171717}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 img{max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--font-display);line-height:1.05;margin:0;font-weight:600}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:.98;margin:0;font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

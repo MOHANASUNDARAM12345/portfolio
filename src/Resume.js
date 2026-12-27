@@ -13,7 +13,7 @@ export default function Resume() {
           <Reveal>
             <div className="resume-card">
               <span className="mono-k">Curriculum Vitae</span>
-              <h3>Mohanasundaram <em>V</em></h3>
+              <h3>MOHANASUNDARAM <em>V</em></h3>
               <p>B.Tech Information Technology student and aspiring Full Stack Developer. My resume covers my education, technical skills, projects and certifications.</p>
               <div className="resume-meta">
                 <span><i className="bx bx-file" />Mohanasundaram_CV.pdf</span>
@@ -28,7 +28,7 @@ export default function Resume() {
           </Reveal>
           <Reveal delay="reveal-d1">
             <div className="resume-frame">
-              <iframe src={pdf} title="Mohanasundaram V — Resume PDF preview" loading="lazy" />
+              <iframe src={pdf} title="MOHANASUNDARAM V — Resume PDF preview" loading="lazy" />
             </div>
           </Reveal>
         </div>

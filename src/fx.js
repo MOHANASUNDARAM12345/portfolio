@@ -21,7 +21,7 @@ export function Reveal({ children, className = "", delay = "", style }) {
 export function Loader() {
   return (
     <div className="loader" role="status" aria-label="Loading portfolio">
-      <div className="loader-name">Mohanasundaram <span>V</span></div>
+      <div className="loader-name">MOHANASUNDARAM <span>V</span></div>
       <div className="loader-bar"><span /></div>
       <div className="loader-sub">Portfolio</div>
     </div>

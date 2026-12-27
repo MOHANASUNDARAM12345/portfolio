@@ -5,8 +5,8 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <h3>Mohanasundaram <span>V</span></h3>
-        <p className="fsub">Software Developer — building useful software, one project at a time.</p>
+        <h2 className="footer-name">MOHANASUNDARAM <span>V</span></h2>
+        <p className="fsub">Software developer — building useful software, one project at a time.</p>
         <nav className="footer-links" aria-label="Footer">
           <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
           <a href="#projects">Projects</a><a href="#education">Education</a>
@@ -19,7 +19,7 @@ export default function Footer() {
           <a href={PROFILE.socials.leetcode} target="_blank" rel="noreferrer">LeetCode</a>
           <a href={`mailto:${PROFILE.email}`}>Email</a>
         </div>
-        <p className="copyright">© {new Date().getFullYear()} Mohanasundaram V · All Rights Reserved</p>
+        <p className="copyright">© {new Date().getFullYear()} MOHANASUNDARAM V · All Rights Reserved</p>
       </div>
     </footer>
   );

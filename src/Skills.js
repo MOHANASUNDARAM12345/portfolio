@@ -13,8 +13,10 @@ export default function Skills() {
             <Reveal key={g.title} className={`sc${i + 1}`} delay={i % 2 ? "reveal-d1" : ""}>
               <article className="skill-card">
                 <span className="snum">{g.num}</span>
-                <h3>{g.title}</h3>
-                <p className="skill-note">{g.note}</p>
+                <div>
+                  <h3>{g.title}</h3>
+                  <p className="skill-note">{g.note}</p>
+                </div>
                 <div className="skill-tiles">
                   {g.skills.map((s) => (
                     <span className="tile" key={s.name}>

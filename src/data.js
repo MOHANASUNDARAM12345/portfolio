@@ -2,7 +2,7 @@
 // Editable portfolio content — edit here, the site updates.
 // ─────────────────────────────────────────────────────────────
 export const PROFILE = {
-  name: "Mohanasundaram V",
+  name: "MOHANASUNDARAM V",
   roles: ["Java Developer", "React Developer", "Frontend Developer", "Full Stack Developer", "Software Engineer"],
   title: "Software Developer | Full Stack Developer",
   intro:

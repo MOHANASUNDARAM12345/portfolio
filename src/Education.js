@@ -13,8 +13,7 @@ export default function Education() {
             <Reveal key={e.qual} delay={i % 2 ? "reveal-d1" : ""}>
               <article className={`tl-item ${e.cls === "studying" ? "current" : ""}`}>
                 <span className="tl-period">{e.period}</span>
-                <h3>{e.qual}</h3>
-                <p className="tl-inst">{e.inst}</p>
+                <div><h3>{e.qual}</h3><p className="tl-inst">{e.inst}</p></div>
                 <p>{e.detail}</p>
                 <span className={`badge ${e.cls}`}>{e.status}</span>
               </article>
@@ -23,8 +22,7 @@ export default function Education() {
           <Reveal delay="reveal-d1">
             <article className="tl-item">
               <span className="tl-period">Career Goal</span>
-              <h3>Aspiring Software Developer</h3>
-              <p className="tl-inst">Full-Stack · Java · Python · Web Development</p>
+              <div><h3>Aspiring Software Developer</h3><p className="tl-inst">Full-Stack · Java · Python · Web Development</p></div>
               <p>Building real projects, earning certifications and preparing for internship opportunities in software development.</p>
               <span className="badge completed">In Progress</span>
             </article>
