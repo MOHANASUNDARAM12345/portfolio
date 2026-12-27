@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import profile from "./images/myphoto.jpg";
+import profile from "./images/myphoto.jpeg";
 import { PROFILE } from "./data";
 import Particles from "./Particles";
 import { Typing } from "./fx";
