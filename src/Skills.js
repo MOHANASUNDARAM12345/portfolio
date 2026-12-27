@@ -4,19 +4,16 @@ import { Reveal, SectionHead } from "./fx";
 
 export default function Skills() {
   return (
-    <section id="skills" className="skills">
+    <section id="skills" className="skills-sec band-dark">
       <div className="wrap">
-        <SectionHead label="02 · Skills" title="My tech" accent="universe"
-          sub="Technologies I use to transform ideas into working applications — grouped by how I actually use them." />
+        <SectionHead label="02 · Skills" title="Tools of my" accent="trade"
+          sub="Technologies I use to turn ideas into working applications — grouped by how I actually use them." />
         <div className="skills-grid">
           {SKILL_GROUPS.map((g, i) => (
-            <Reveal key={g.title} delay={i % 2 ? "reveal-d1" : ""}>
+            <Reveal key={g.title} className={`sc${i + 1}`} delay={i % 2 ? "reveal-d1" : ""}>
               <article className="skill-card">
-                <div className="skill-head">
-                  <span className="num">{g.num}</span>
-                  <span aria-hidden="true" style={{ fontSize: 24, color: "var(--cyan)" }}><i className={g.icon} /></span>
-                  <h3>{g.title}</h3>
-                </div>
+                <span className="snum">{g.num}</span>
+                <h3>{g.title}</h3>
                 <p className="skill-note">{g.note}</p>
                 <div className="skill-tiles">
                   {g.skills.map((s) => (

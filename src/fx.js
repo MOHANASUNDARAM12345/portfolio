@@ -11,7 +11,7 @@ export function Reveal({ children, className = "", delay = "", style }) {
     }
     const obs = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { el.classList.add("visible"); obs.disconnect(); }
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
@@ -21,14 +21,14 @@ export function Reveal({ children, className = "", delay = "", style }) {
 export function Loader() {
   return (
     <div className="loader" role="status" aria-label="Loading portfolio">
-      <div className="loader-name">Mohanasundaram&nbsp;<span className="grad-text">V</span></div>
+      <div className="loader-name">Mohanasundaram <span>V</span></div>
       <div className="loader-bar"><span /></div>
-      <div className="loader-sub">Portfolio loading</div>
+      <div className="loader-sub">Portfolio</div>
     </div>
   );
 }
 
-// Desktop-only custom cursor: small dot + trailing ring that grows over links/buttons
+// Desktop-only custom cursor: small orange dot + trailing ring
 export function Cursor() {
   const dotRef = useRef(null), ringRef = useRef(null);
   useEffect(() => {
@@ -39,7 +39,7 @@ export function Cursor() {
     const onMove = (e) => {
       pos.x = e.clientX; pos.y = e.clientY;
       if (dotRef.current) dotRef.current.style.transform = `translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%)`;
-      const t = e.target.closest("a,button,.gallery-card");
+      const t = e.target.closest("a,button,.cert-card");
       if (ringRef.current) ringRef.current.classList.toggle("grow", !!t);
       if (!raf) {
         const step = () => {
@@ -121,7 +121,7 @@ export function SectionHead({ label, title, accent, sub }) {
   return (
     <Reveal className="sec-head">
       <div className="sec-label">{label}</div>
-      <h2>{title} {accent && <span className="grad-text">{accent}</span>}</h2>
+      <h2>{title} {accent && <span className="accent">{accent}</span>}</h2>
       {sub && <p className="sec-sub">{sub}</p>}
     </Reveal>
   );

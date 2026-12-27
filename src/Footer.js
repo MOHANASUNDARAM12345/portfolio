@@ -5,12 +5,13 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <h3>Mohanasundaram <span className="grad-text">V</span></h3>
-        <p>Software Developer | Full Stack Developer — building useful software, one project at a time.</p>
+        <h3>Mohanasundaram <span>V</span></h3>
+        <p className="fsub">Software Developer — building useful software, one project at a time.</p>
         <nav className="footer-links" aria-label="Footer">
           <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
-          <a href="#education">Education</a><a href="#projects">Projects</a>
-          <a href="#achievements">Achievements</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+          <a href="#projects">Projects</a><a href="#education">Education</a>
+          <a href="#certifications">Certifications</a><a href="#achievements">Achievements</a>
+          <a href="#resume">Resume</a><a href="#contact">Contact</a>
         </nav>
         <div className="footer-social">
           <a href={PROFILE.socials.github} target="_blank" rel="noreferrer">GitHub</a>

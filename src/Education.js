@@ -11,7 +11,7 @@ export default function Education() {
         <div className="timeline">
           {EDUCATION.map((e, i) => (
             <Reveal key={e.qual} delay={i % 2 ? "reveal-d1" : ""}>
-              <article className="tl-item">
+              <article className={`tl-item ${e.cls === "studying" ? "current" : ""}`}>
                 <span className="tl-period">{e.period}</span>
                 <h3>{e.qual}</h3>
                 <p className="tl-inst">{e.inst}</p>

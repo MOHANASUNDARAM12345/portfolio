@@ -3,8 +3,9 @@ import Header from "./Header";
 import Home from "./Home";
 import About from "./About";
 import Skills from "./Skills";
-import Education from "./Education";
 import Projects from "./Projects";
+import Education from "./Education";
+import Certifications from "./Certifications";
 import Achievements from "./Achievements";
 import Resume from "./Resume";
 import Contact from "./Contact";
@@ -15,8 +16,8 @@ import "./design.css";
 const MARQUEE = ["Java", "Python", "React.js", "Spring Boot", "MySQL", "PostgreSQL", "JavaScript", "REST APIs", "Git", "GitHub"];
 
 function getInitialTheme() {
-  try { return localStorage.getItem("theme") || document.documentElement.dataset.theme || "dark"; }
-  catch (e) { return "dark"; }
+  try { return localStorage.getItem("theme") || document.documentElement.dataset.theme || "light"; }
+  catch (e) { return "light"; }
 }
 
 export default function App() {
@@ -30,7 +31,7 @@ export default function App() {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t = setTimeout(() => setLoading(false), reduced ? 150 : 1100);
+    const t = setTimeout(() => setLoading(false), reduced ? 150 : 1000);
     return () => clearTimeout(t);
   }, []);
 
@@ -38,7 +39,6 @@ export default function App() {
 
   return (
     <>
-      <div className="ambient" aria-hidden="true" />
       <Cursor />
       <ScrollProgress />
       <Header theme={theme} onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")} />
@@ -55,6 +55,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Education />
+        <Certifications />
         <Achievements />
         <Resume />
         <Contact />

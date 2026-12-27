@@ -22,16 +22,17 @@ export default function Projects() {
         </Reveal>
         <div className="projects-grid">
           {visible.map((p, i) => (
-            <Reveal key={p.title} delay={i % 2 ? "reveal-d1" : ""} style={p.featured ? { gridColumn: "1 / -1" } : undefined}>
-              <article className={`project-card ${p.featured ? "featured" : ""}`} style={{ height: "100%" }}>
-                <div className="project-visual" style={{ background: p.grad }} aria-hidden="true">
+            <Reveal key={p.title} delay={i % 2 ? "reveal-d1" : ""} style={p.featured && filter === "All" ? { gridColumn: "1 / -1" } : undefined}>
+              <article className={`project-card ${p.featured ? "featured" : ""}`}>
+                <div className="project-visual" style={{ background: p.plate }} aria-hidden="true">
                   <span className="project-cat">{p.category}</span>
+                  <span className="pnum">{String(PROJECTS.indexOf(p) + 1).padStart(2, "0")}</span>
+                  <span className="picon"><i className={p.icon} /></span>
                   {p.status && <span className="project-status">{p.status}</span>}
-                  <i className={p.icon} />
                 </div>
                 <div className="project-body">
                   <h3>{p.title}</h3>
-                  <p className="project-problem"><strong>The problem:</strong> {p.problem}</p>
+                  <p className="project-problem">The problem — {p.problem}</p>
                   <p>{p.desc}</p>
                   <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
                   <div className="tech-stack">

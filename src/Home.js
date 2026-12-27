@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import profile from "./images/myphoto.jpeg";
 import { PROFILE } from "./data";
-import Particles from "./Particles";
 import { Typing } from "./fx";
 
 const SOCIALS = [
@@ -16,8 +15,8 @@ const SOCIALS = [
 const STATS = [
   { value: 7.69, decimals: 2, label: "B.Tech CGPA" },
   { value: 6, decimals: 0, label: "Projects Built" },
-  { value: 9, decimals: 0, label: "Technical Certifications" },
-  { value: 4, decimals: 0, label: "Highlight Achievements" },
+  { value: 7, decimals: 0, label: "Technical Certifications" },
+  { value: 18, decimals: 0, label: "Credentials Archived" },
 ];
 
 function Counter({ value, decimals }) {
@@ -46,14 +45,16 @@ function Counter({ value, decimals }) {
 export default function Home() {
   return (
     <section id="home" className="hero">
-      <Particles />
       <div className="wrap">
         <div className="hero-grid">
           <div>
-            <span className="avail"><span className="dot" aria-hidden="true" /> Available for Internship Opportunities</span>
-            <h1>Hi, I’m <span className="grad-text">Mohanasundaram&nbsp;V</span></h1>
-            <div className="hero-role">Software Developer | Full Stack Developer</div>
-            <div className="hero-role" aria-label="Roles">I’m a <span className="typed"><Typing words={PROFILE.roles} /></span></div>
+            <span className="avail"><span className="dot" aria-hidden="true" /> Available for Internships</span>
+            <p className="hero-eyebrow">Portfolio · Trichy, Tamil Nadu · 2026</p>
+            <h1>
+              <span className="line"><span>Mohana-</span></span>
+              <span className="line"><span><span className="it">sundaram</span> V</span></span>
+            </h1>
+            <div className="hero-role">Software Developer — I build as a <span className="typed"><Typing words={PROFILE.roles} /></span></div>
             <p className="intro">{PROFILE.intro}</p>
             <div className="hero-cta">
               <a className="btn btn-primary" href="#projects"><i className="bx bx-folder-open" /> View Projects</a>
@@ -65,16 +66,19 @@ export default function Home() {
             <div className="hero-sci">
               {SOCIALS.map(([href, cls, label]) => (
                 <a key={label} href={href} target={href.startsWith("mailto") ? undefined : "_blank"}
-                  rel="noreferrer" aria-label={label} title={label}><i className={cls} /></a>
+                  rel="noreferrer" aria-label={label} title={label}><i className={cls} />{label}</a>
               ))}
             </div>
           </div>
           <div className="hero-photo">
-            <span className="chip chip-java"><i className="devicon-java-plain colored" /> Java</span>
-            <span className="chip chip-react"><i className="devicon-react-original colored" /> React.js</span>
-            <span className="chip chip-cgpa"><i className="bx bx-graduation-cap" /> CGPA {PROFILE.cgpa}</span>
+            <span className="block-o" aria-hidden="true" />
+            <span className="block-v" aria-hidden="true" />
             <div className="frame">
               <img src={profile} alt="Mohanasundaram V" fetchpriority="high" width="360" height="450" />
+            </div>
+            <div className="hero-caption">
+              <span>B.Tech · Information Technology</span>
+              <strong>J.J. College of Engineering &amp; Technology, 2024–2028</strong>
             </div>
           </div>
         </div>
@@ -84,7 +88,6 @@ export default function Home() {
           ))}
         </div>
       </div>
-      <a className="scroll-hint" href="#about" aria-label="Scroll to About section"><i className="bx bx-chevrons-down" /></a>
     </section>
   );
 }

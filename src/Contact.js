@@ -45,20 +45,25 @@ export default function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="wrap">
-        <SectionHead label="07 · Contact" title="Let’s build" accent="something together"
+        <SectionHead label="08 · Contact" title="Let’s build" accent="something together"
           sub="Feel free to reach out for internships, projects or collaboration — I usually reply quickly." />
         <div className="contact-grid">
-          <div className="info-list">
-            {info.map(([cls, h, p, href], i) => {
-              const inner = (<><i className={cls} /><span><h3>{h}</h3><p>{p}</p></span></>);
-              return (
-                <Reveal key={h} delay={i % 3 === 1 ? "reveal-d1" : i % 3 === 2 ? "reveal-d2" : ""}>
-                  {href
-                    ? <a className="info-box" href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{inner}</a>
-                    : <div className="info-box">{inner}</div>}
-                </Reveal>
-              );
-            })}
+          <div>
+            <Reveal>
+              <p className="contact-big">Have an idea, an opening, or just want to say hello? <em>My inbox is open.</em></p>
+            </Reveal>
+            <div className="info-list">
+              {info.map(([cls, h, p, href], i) => {
+                const inner = (<><span className="ic"><i className={cls} /></span><span><h3>{h}</h3><p>{p}</p></span></>);
+                return (
+                  <Reveal key={h} delay={i % 3 === 1 ? "reveal-d1" : i % 3 === 2 ? "reveal-d2" : ""}>
+                    {href
+                      ? <a className="info-box" href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{inner}</a>
+                      : <div className="info-box">{inner}</div>}
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
           <Reveal delay="reveal-d1">
             <form ref={form} onSubmit={sendEmail} noValidate className="contact-form">
@@ -70,26 +75,26 @@ export default function Contact() {
               <div className="form-row">
                 <span>
                   <label htmlFor="cf-name">Your Name</label>
-                  <input id="cf-name" type="text" name="from_name" placeholder="Enter your name" required autoComplete="name" style={{ width: "100%", marginTop: 8 }} />
+                  <input id="cf-name" type="text" name="from_name" placeholder="Enter your name" required autoComplete="name" />
                 </span>
                 <span>
                   <label htmlFor="cf-email">Your Email</label>
-                  <input id="cf-email" type="email" name="from_email" placeholder="Enter your email" required autoComplete="email" style={{ width: "100%", marginTop: 8 }} />
+                  <input id="cf-email" type="email" name="from_email" placeholder="Enter your email" required autoComplete="email" />
                 </span>
               </div>
               <span>
                 <label htmlFor="cf-subject">Subject</label>
-                <input id="cf-subject" type="text" name="subject" placeholder="Enter subject" required style={{ width: "100%", marginTop: 8 }} />
+                <input id="cf-subject" type="text" name="subject" placeholder="Enter subject" required />
               </span>
               <span>
                 <label htmlFor="cf-message">Message</label>
-                <textarea id="cf-message" name="message" rows="6" placeholder="Enter your message…" required style={{ width: "100%", marginTop: 8 }} />
+                <textarea id="cf-message" name="message" rows="6" placeholder="Enter your message…" required />
               </span>
               <button type="submit" className="btn btn-primary" disabled={sending} style={{ alignSelf: "flex-start" }}>
                 <i className="bx bx-send" /> {sending ? "Sending…" : "Send Message"}
               </button>
-              <p style={{ margin: 0, color: "var(--muted)", fontSize: ".85rem" }}>
-                Prefer email? Write to <a href={`mailto:${PROFILE.email}`} style={{ color: "var(--cyan)" }}>{PROFILE.email}</a>
+              <p className="form-mail">
+                Prefer email? Write to <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
               </p>
             </form>
           </Reveal>
